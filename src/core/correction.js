@@ -1,6 +1,6 @@
 'use strict';
 // Orchestration de la correction d'un élève : règles automatiques -> résultat notable/éditable.
-const { evaluerCritere, detecterErreurs, fichiersAttendus, racineCommune, arrondir, fichiersCorrespondants } = require('./regles');
+const { declarationsFournies, evaluerCritere, detecterErreurs, fichiersAttendus, racineCommune, arrondir, fichiersCorrespondants } = require('./regles');
 const { lireTravail } = require('./eleves');
 
 const TOLERANCE_DEFAUT = {
@@ -12,6 +12,10 @@ const TOLERANCE_DEFAUT = {
   solutionsEquivalentes: true,
   fichierHorsDossier: true,    // A10 : fichier rangé dans un sous-dossier = −0,25, une seule fois
   nomsApproches: true,         // fichiers, fonctions, id/class renommés ou mal orthographiés recherchés et acceptés
+  cssParErreur: true,          // CSS : −0,25 par élément faux (sélecteur, propriété ou valeur), plancher 0
+  penaliteCss: 0.25,
+  emplacementParErreur: true,  // attribut / appel au mauvais emplacement : −0,25 au lieu de 0
+  cssFourni: '',               // CSS donné aux élèves avec le sujet : jamais compté comme tentative de l'élève
   arrondiSuperieur: true,      // tolérance maximale : chaque critère arrondi au 0,25 supérieur, jamais au défavorable
   arrondi: 0.25,
   difficulte: {
@@ -102,7 +106,12 @@ async function corrigerEleve(projet, dossierProjet, eleve, opts = {}) {
     casse: tol.casseToleree !== false,
     souple: tol.variantesSouples !== false,
     tolerantNomsFichiers: tol.nomsApproches !== false,
-    arrondiSuperieur: tol.arrondiSuperieur !== false
+    arrondiSuperieur: tol.arrondiSuperieur !== false,
+    cssParErreur: tol.cssParErreur !== false,
+    penaliteCss: tol.penaliteCss || 0.25,
+    emplacementParErreur: tol.emplacementParErreur !== false,
+    // CSS fourni avec le sujet (texte) : ses déclarations ne comptent pas comme tentatives partielles
+    cssFourni: tol.cssFourni ? declarationsFournies(tol.cssFourni) : null
   };
   const simplifie = !!(eleve.difficulte && tol.difficulte.commentairesSimplifies);
 

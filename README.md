@@ -76,6 +76,17 @@ La proposition est un point de départ : vérifiez libellés, barème et règles
   l'intérieur d'une fonction) ou valeur conservée/retrouvée autrement via le DOM sont toutes acceptées — seul le
   rôle (mémoriser une valeur entre deux appels) compte, pas la syntaxe exacte (règle `variable`, détectée
   automatiquement depuis une consigne « Déclarer une variable globale … »).
+- **CSS : −0,25 par élément faux** (sélecteur, propriété ou valeur) au lieu de 0 pour tout le critère, plancher 0.
+  Ex. `iframe { color: #d2691e }` pour `a:visited { color: #d2691e }` : 0,75 / 1 ; `ul { color: #ffe4b5 }` pour le fond
+  du premier élément : 0,5 / 1 (sélecteur + propriété faux). Une règle absente reste à 0. Une tentative n'est retenue
+  que si 2 éléments sur 3 sont justes, ou si la valeur attendue est caractéristique (couleur, durée…). Désactivable
+  (`tolerance.cssParErreur = false`).
+- **CSS fourni aux élèves** (écran Tolérance, `tolerance.cssFourni`) : les déclarations du fichier de départ ne
+  comptent jamais comme tentative de l'élève (ex. `legend { font-family: Georgia }` déjà présent dans le sujet).
+- **Attribut ou appel au mauvais emplacement : −0,25 seulement** — `checked` sur le `<label>`, `maxlength` sur un
+  `<input>`, `onblur="Compter()"` sur un autre champ au lieu de `oninput` sur le textarea, `onsubmit="Valider()"`
+  sans `return`… (règle `html` avec les options `ailleurs` et `exige`). Désactivable (`tolerance.emplacementParErreur = false`).
+- **Nom de fichier raccourci** accepté (`reserve.html` pour `reservation.html` : début commun d'au moins 6 lettres).
 - **Arrondi toujours au 0,25 point supérieur** pour chaque critère (jamais au défavorable de l'élève) — tolérance
   maximale. Désactivable (`tolerance.arrondiSuperieur = false`) pour revenir à l'arrondi au plus proche.
 

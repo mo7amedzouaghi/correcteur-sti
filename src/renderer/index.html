@@ -140,6 +140,10 @@
           <label class="case"><input type="checkbox" name="fichierHorsDossier"> Fichier demandé rangé dans un sous-dossier (hors du dossier de travail) : sanctionné une seule fois (A10)</label>
           <label class="case"><input type="checkbox" name="nomsApproches"> Noms approchés acceptés : fichier renommé ou mal orthographié, fonction JS, id / classe CSS proches, champ retrouvé par son libellé</label>
           <label class="case"><input type="checkbox" name="arrondiSuperieur"> Arrondi de chaque critère au 0,25 supérieur (jamais au défavorable de l'élève)</label>
+          <label class="case"><input type="checkbox" name="cssParErreur"> CSS : −0,25 par élément faux (sélecteur, propriété ou valeur) au lieu de 0 pour tout le critère, plancher 0</label>
+          <label class="case"><input type="checkbox" name="emplacementParErreur"> Attribut ou appel au mauvais emplacement (autre balise, autre événement, onsubmit sans return) : −0,25 seulement</label>
+          <label class="bloc">CSS fourni aux élèves avec le sujet (ses déclarations ne comptent pas comme tentative de l'élève) :
+            <textarea name="cssFourni" rows="4" placeholder="Coller ici le contenu du fichier .css donné au départ (facultatif)"></textarea></label>
           <label class="inline">Arrondi des notes par critère <select name="arrondi"><option value="0.25">0,25</option><option value="0.5">0,5</option><option value="0.01">0,01</option></select></label>
         </div>
         <div class="carte">

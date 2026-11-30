@@ -1,0 +1,1549 @@
+{
+  "nom": "DC1 4 SI1 – Agence de voyages Horizon (Lycée Oued Ellil, 09/11/2026)",
+  "niveau": "Bac",
+  "type": "pratique",
+  "total": 40,
+  "noteSur": 20,
+  "remarques": [
+    "Grille de l'enseignant (barème /40 déjà donné par la grille Horizon) ; colonnes = lettres de la grille Excel grille-horizon-dc1-4si.xlsx.",
+    "Règles limitées à l'annexe officielle : pas de regex, charAt, includes, textContent, margin-left, :first-child, <button> exigé (input type=button/submit ou button acceptés).",
+    "Variantes hors annexe acceptées seulement en tolérance « souple » (textContent, onkeyup, expression régulière, body pour Georgia).",
+    "Attribut ou appel au mauvais emplacement (autre balise, autre événement) : −0,25 seulement.",
+    "Textes des liens : fautes d'orthographe tolérées (destination, résrver…).",
+    "Q5 marge : la grille attend « margin: 0 0 0 80px » sur h1 ; le sujet imprimé demande 100px sur les liens — les deux lectures sont acceptées."
+  ],
+  "criteres": [
+    {
+      "id": "C",
+      "colonne": "C",
+      "etape": "Question 1 – Page index.html",
+      "question": "1",
+      "sousQuestion": "",
+      "libelle": "Zone 2 : nav avec ul/li de deux liens",
+      "points": 1,
+      "regles": [
+        {
+          "type": "html",
+          "pts": 1,
+          "fichier": "index.html",
+          "selecteur": "nav ul, nav ol",
+          "label": "liste dans nav"
+        },
+        {
+          "type": "html",
+          "pts": 1,
+          "fichier": "index.html",
+          "selecteur": "nav li a",
+          "min": 2,
+          "proportionnel": true,
+          "label": "deux liens dans la liste"
+        }
+      ]
+    },
+    {
+      "id": "D",
+      "colonne": "D",
+      "etape": "Question 1 – Page index.html",
+      "question": "1",
+      "sousQuestion": "",
+      "libelle": "Lien « Destinations » : href + texte",
+      "points": 0.5,
+      "regles": [
+        {
+          "type": "html",
+          "pts": 1,
+          "fichier": "index.html",
+          "selecteur": "a[href*=\"destinations.html\" i]",
+          "texte": "d[eé]s?t[i]?n[a]?t[i]?[o]?n",
+          "label": "href destinations.html + texte (faute d'orthographe tolérée)"
+        }
+      ]
+    },
+    {
+      "id": "E",
+      "colonne": "E",
+      "etape": "Question 1 – Page index.html",
+      "question": "1",
+      "sousQuestion": "",
+      "libelle": "Lien « Destinations » : cible = nom du cadre",
+      "points": 0.5,
+      "regles": [
+        {
+          "type": "html",
+          "pts": 1,
+          "fichier": "index.html",
+          "selecteur": "a[href*=\"destinations.html\" i]",
+          "cibleIframe": true,
+          "label": "target = name de l'iframe"
+        }
+      ]
+    },
+    {
+      "id": "F",
+      "colonne": "F",
+      "etape": "Question 1 – Page index.html",
+      "question": "1",
+      "sousQuestion": "",
+      "libelle": "Lien « Réserver » : href + texte",
+      "points": 0.5,
+      "regles": [
+        {
+          "type": "html",
+          "pts": 1,
+          "fichier": "index.html",
+          "selecteur": "a[href*=\"reservation.html\" i]",
+          "texte": "r[eé]s?e?r?v[e]?r",
+          "label": "href reservation.html + texte (faute d'orthographe tolérée)"
+        }
+      ]
+    },
+    {
+      "id": "G",
+      "colonne": "G",
+      "etape": "Question 1 – Page index.html",
+      "question": "1",
+      "sousQuestion": "",
+      "libelle": "Lien « Réserver » : cible = nom du cadre",
+      "points": 0.5,
+      "regles": [
+        {
+          "type": "html",
+          "pts": 1,
+          "fichier": "index.html",
+          "selecteur": "a[href*=\"reservation.html\" i]",
+          "cibleIframe": true,
+          "label": "target = name de l'iframe"
+        }
+      ]
+    },
+    {
+      "id": "H",
+      "colonne": "H",
+      "etape": "Question 1 – Page index.html",
+      "question": "1",
+      "sousQuestion": "",
+      "libelle": "Détail « Offres du mois » : details + summary",
+      "points": 1,
+      "regles": [
+        {
+          "type": "html",
+          "pts": 1,
+          "fichier": "index.html",
+          "selecteur": "details",
+          "label": "balise details"
+        },
+        {
+          "type": "html",
+          "pts": 1,
+          "fichier": "index.html",
+          "selecteur": "details summary",
+          "texte": "offres",
+          "label": "summary « Offres du mois »"
+        }
+      ]
+    },
+    {
+      "id": "I",
+      "colonne": "I",
+      "etape": "Question 1 – Page index.html",
+      "question": "1",
+      "sousQuestion": "",
+      "libelle": "Liste à puces de 3 offres",
+      "points": 0.5,
+      "regles": [
+        {
+          "type": "html",
+          "pts": 1,
+          "fichier": "index.html",
+          "selecteur": "details ul li, aside ul li",
+          "min": 3,
+          "proportionnel": true,
+          "label": "3 éléments de liste (ul/li)"
+        }
+      ]
+    },
+    {
+      "id": "J",
+      "colonne": "J",
+      "etape": "Question 1 – Page index.html",
+      "question": "1",
+      "sousQuestion": "",
+      "libelle": "Zone 4 : iframe (name, src par défaut)",
+      "points": 1.5,
+      "regles": [
+        {
+          "type": "html",
+          "pts": 1,
+          "fichier": "index.html",
+          "selecteur": "iframe",
+          "label": "balise iframe"
+        },
+        {
+          "type": "html",
+          "pts": 1,
+          "fichier": "index.html",
+          "selecteur": "iframe[name]",
+          "label": "attribut name"
+        },
+        {
+          "type": "html",
+          "pts": 1,
+          "fichier": "index.html",
+          "selecteur": "iframe[src*=\"destinations\" i]",
+          "label": "src = destinations.html par défaut"
+        }
+      ]
+    },
+    {
+      "id": "K",
+      "colonne": "K",
+      "etape": "Question 2 – Page reservation.html",
+      "question": "2",
+      "sousQuestion": "Création de la page et des champs",
+      "libelle": "Formulaire (form englobant)",
+      "points": 0.5,
+      "regles": [
+        {
+          "type": "html",
+          "pts": 1,
+          "fichier": "reservation.html",
+          "selecteur": "form",
+          "label": "balise form"
+        },
+        {
+          "type": "html",
+          "pts": 1,
+          "fichier": "reservation.html",
+          "selecteur": "form input",
+          "label": "champs dans le form"
+        }
+      ]
+    },
+    {
+      "id": "L",
+      "colonne": "L",
+      "etape": "Question 2 – Page reservation.html",
+      "question": "2",
+      "sousQuestion": "Création de la page et des champs",
+      "libelle": "Nom complet (text)",
+      "points": 0.5,
+      "regles": [
+        {
+          "type": "html",
+          "pts": 1,
+          "fichier": "reservation.html",
+          "selecteur": "input[type=\"text\" i], input:not([type])",
+          "libelle": "nom",
+          "tagCible": "input",
+          "label": "champ texte pour le nom"
+        }
+      ]
+    },
+    {
+      "id": "M",
+      "colonne": "M",
+      "etape": "Question 2 – Page reservation.html",
+      "question": "2",
+      "sousQuestion": "Création de la page et des champs",
+      "libelle": "Nombre de voyageurs (number)",
+      "points": 0.5,
+      "regles": [
+        {
+          "type": "html",
+          "pts": 1,
+          "fichier": "reservation.html",
+          "selecteur": "input[type=\"number\" i]",
+          "libelle": "voyageurs",
+          "tagCible": "input",
+          "label": "champ number"
+        }
+      ]
+    },
+    {
+      "id": "N",
+      "colonne": "N",
+      "etape": "Question 2 – Page reservation.html",
+      "question": "2",
+      "sousQuestion": "Création de la page et des champs",
+      "libelle": "Type de voyage : radios groupés par un même name",
+      "points": 1,
+      "regles": [
+        {
+          "type": "html",
+          "pts": 1,
+          "fichier": "reservation.html",
+          "selecteur": "input[type=\"radio\" i]",
+          "min": 3,
+          "proportionnel": true,
+          "label": "3 boutons radio"
+        },
+        {
+          "type": "regex",
+          "pts": 1,
+          "fichier": "reservation.html",
+          "motif": "<input(?=[^>]*type\\s*=\\s*[\"']?radio)[^>]*?name\\s*=\\s*[\"']?([\\w-]+)[\"'\\s>][^>]*>[\\s\\S]*?<input(?=[^>]*type\\s*=\\s*[\"']?radio)[^>]*?name\\s*=\\s*[\"']?\\1[\"'\\s>][^>]*>[\\s\\S]*?<input(?=[^>]*type\\s*=\\s*[\"']?radio)[^>]*?name\\s*=\\s*[\"']?\\1[\"'\\s>]",
+          "label": "les 3 radios portent le même name"
+        }
+      ]
+    },
+    {
+      "id": "O",
+      "colonne": "O",
+      "etape": "Question 2 – Page reservation.html",
+      "question": "2",
+      "sousQuestion": "Création de la page et des champs",
+      "libelle": "Message (textarea)",
+      "points": 0.5,
+      "regles": [
+        {
+          "type": "html",
+          "pts": 1,
+          "fichier": "reservation.html",
+          "selecteur": "textarea",
+          "label": "balise textarea"
+        }
+      ]
+    },
+    {
+      "id": "P",
+      "colonne": "P",
+      "etape": "Question 2 – Page reservation.html",
+      "question": "2",
+      "sousQuestion": "Création de la page et des champs",
+      "libelle": "Mot de passe (password) + bouton « Afficher »",
+      "points": 0.5,
+      "regles": [
+        {
+          "type": "html",
+          "pts": 1,
+          "fichier": "reservation.html",
+          "selecteur": "input[type=\"password\" i]",
+          "label": "champ password"
+        },
+        {
+          "type": "html",
+          "pts": 1,
+          "fichier": "reservation.html",
+          "selecteur": "input[type=\"button\" i], button, input[type=\"submit\" i]",
+          "motif": "afficher",
+          "label": "bouton « Afficher »"
+        }
+      ]
+    },
+    {
+      "id": "Q",
+      "colonne": "Q",
+      "etape": "Question 2 – Page reservation.html",
+      "question": "2",
+      "sousQuestion": "Création de la page et des champs",
+      "libelle": "Bouton d'envoi « Réserver » (submit)",
+      "points": 0.5,
+      "regles": [
+        {
+          "type": "html",
+          "pts": 1,
+          "fichier": "reservation.html",
+          "selecteur": "input[type=\"submit\" i], button[type=\"submit\" i], button:not([type])",
+          "motif": "r[ée]server",
+          "label": "bouton submit « Réserver »"
+        }
+      ]
+    },
+    {
+      "id": "R",
+      "colonne": "R",
+      "etape": "Question 2 – Page reservation.html",
+      "question": "2",
+      "sousQuestion": "Création de la page et des champs",
+      "libelle": "Libellés (label)",
+      "points": 1,
+      "regles": [
+        {
+          "type": "html",
+          "pts": 1,
+          "fichier": "reservation.html",
+          "selecteur": "label",
+          "min": 4,
+          "proportionnel": true,
+          "label": "au moins 4 label"
+        },
+        {
+          "type": "html",
+          "pts": 1,
+          "fichier": "reservation.html",
+          "selecteur": "label[for]",
+          "min": 3,
+          "proportionnel": true,
+          "label": "label liés par for"
+        }
+      ]
+    },
+    {
+      "id": "S",
+      "colonne": "S",
+      "etape": "Question 2 – Page reservation.html",
+      "question": "2",
+      "sousQuestion": "Attributs",
+      "libelle": "Nom complet : required",
+      "points": 1,
+      "regles": [
+        {
+          "type": "html",
+          "pts": 1,
+          "fichier": "reservation.html",
+          "selecteur": "input[name*=\"nom\" i][required], input[id*=\"nom\" i][required], input[type=\"text\" i][required], input:not([type])[required]",
+          "ailleurs": "[required]",
+          "label": "required sur le nom complet"
+        }
+      ]
+    },
+    {
+      "id": "T",
+      "colonne": "T",
+      "etape": "Question 2 – Page reservation.html",
+      "question": "2",
+      "sousQuestion": "Attributs",
+      "libelle": "Nombre : min=\"1\"",
+      "points": 0.5,
+      "regles": [
+        {
+          "type": "html",
+          "pts": 1,
+          "fichier": "reservation.html",
+          "selecteur": "input[type=\"number\" i][min=\"1\"]",
+          "ailleurs": "[min=\"1\"]",
+          "label": "min=\"1\""
+        }
+      ]
+    },
+    {
+      "id": "U",
+      "colonne": "U",
+      "etape": "Question 2 – Page reservation.html",
+      "question": "2",
+      "sousQuestion": "Attributs",
+      "libelle": "Nombre : max=\"10\"",
+      "points": 0.5,
+      "regles": [
+        {
+          "type": "html",
+          "pts": 1,
+          "fichier": "reservation.html",
+          "selecteur": "input[type=\"number\" i][max=\"10\"]",
+          "ailleurs": "[max=\"10\"]",
+          "label": "max=\"10\""
+        }
+      ]
+    },
+    {
+      "id": "V",
+      "colonne": "V",
+      "etape": "Question 2 – Page reservation.html",
+      "question": "2",
+      "sousQuestion": "Attributs",
+      "libelle": "Nombre : value=\"2\"",
+      "points": 0.5,
+      "regles": [
+        {
+          "type": "html",
+          "pts": 1,
+          "fichier": "reservation.html",
+          "selecteur": "input[type=\"number\" i][value=\"2\"]",
+          "ailleurs": "[value=\"2\"], input[type=\"number\" i][placeholder=\"2\"]",
+          "label": "value=\"2\""
+        }
+      ]
+    },
+    {
+      "id": "W",
+      "colonne": "W",
+      "etape": "Question 2 – Page reservation.html",
+      "question": "2",
+      "sousQuestion": "Attributs",
+      "libelle": "Type de voyage : checked sur « Couple »",
+      "points": 0.5,
+      "regles": [
+        {
+          "type": "ou",
+          "pts": 1,
+          "label": "checked sur Couple",
+          "regles": [
+            {
+              "type": "html",
+              "pts": 1,
+              "fichier": "reservation.html",
+              "selecteur": "input[type=\"radio\" i][checked][value*=\"couple\" i]",
+              "ailleurs": "[checked]"
+            },
+            {
+              "type": "html",
+              "pts": 1,
+              "fichier": "reservation.html",
+              "selecteur": "input[type=\"radio\" i][checked][id*=\"couple\" i]"
+            },
+            {
+              "type": "regex",
+              "pts": 1,
+              "fichier": "reservation.html",
+              "motif": "<input(?=[^>]*type\\s*=\\s*[\"']?radio)(?=[^>]*\\bchecked\\b)[^>]*>\\s*(?:<[^>]+>\\s*)*couple"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "X",
+      "colonne": "X",
+      "etape": "Question 2 – Page reservation.html",
+      "question": "2",
+      "sousQuestion": "Attributs",
+      "libelle": "Message : maxlength=\"150\"",
+      "points": 1,
+      "regles": [
+        {
+          "type": "html",
+          "pts": 1,
+          "fichier": "reservation.html",
+          "selecteur": "textarea[maxlength=\"150\"]",
+          "ailleurs": "[maxlength=\"150\"]",
+          "label": "maxlength=\"150\""
+        }
+      ]
+    },
+    {
+      "id": "Y",
+      "colonne": "Y",
+      "etape": "Questions 3 et 4 – Liaison CSS et disposition",
+      "question": "3 et 4",
+      "sousQuestion": "",
+      "libelle": "Q3 : index.html lié à design.css",
+      "points": 0.5,
+      "regles": [
+        {
+          "type": "html",
+          "pts": 1,
+          "fichier": "index.html",
+          "selecteur": "link[rel*=\"stylesheet\" i][href*=\".css\" i]",
+          "label": "feuille de style reliée"
+        }
+      ]
+    },
+    {
+      "id": "Z",
+      "colonne": "Z",
+      "etape": "Questions 3 et 4 – Liaison CSS et disposition",
+      "question": "3 et 4",
+      "sousQuestion": "",
+      "libelle": "Q3 : destinations.html et reservation.html liés",
+      "points": 0.5,
+      "regles": [
+        {
+          "type": "html",
+          "pts": 1,
+          "fichier": "destinations.html",
+          "selecteur": "link[rel*=\"stylesheet\" i][href*=\".css\" i]",
+          "label": "feuille de style reliée"
+        },
+        {
+          "type": "html",
+          "pts": 1,
+          "fichier": "reservation.html",
+          "selecteur": "link[rel*=\"stylesheet\" i][href*=\".css\" i]",
+          "label": "feuille de style reliée"
+        }
+      ]
+    },
+    {
+      "id": "AA",
+      "colonne": "AA",
+      "etape": "Questions 3 et 4 – Liaison CSS et disposition",
+      "question": "3 et 4",
+      "sousQuestion": "",
+      "libelle": "Q4 : Zones 1 et 2 (100 %, 130 px et 50 px)",
+      "points": 0.5,
+      "regles": [
+        {
+          "type": "css",
+          "pts": 1,
+          "fichier": "design.css",
+          "propriete": "width",
+          "valeur": "^\\s*100%\\s*$",
+          "label": "largeur 100 %"
+        },
+        {
+          "type": "css",
+          "pts": 1,
+          "fichier": "design.css",
+          "propriete": "height",
+          "valeur": "^\\s*130px\\s*$",
+          "label": "zone 1 : hauteur 130px"
+        },
+        {
+          "type": "css",
+          "pts": 1,
+          "fichier": "design.css",
+          "propriete": "height",
+          "valeur": "^\\s*50px\\s*$",
+          "label": "zone 2 : hauteur 50px"
+        }
+      ]
+    },
+    {
+      "id": "AB",
+      "colonne": "AB",
+      "etape": "Questions 3 et 4 – Liaison CSS et disposition",
+      "question": "3 et 4",
+      "sousQuestion": "",
+      "libelle": "Q4 : Zone 3 (25 %, 420 px, à droite)",
+      "points": 0.5,
+      "regles": [
+        {
+          "type": "css",
+          "pts": 1,
+          "fichier": "design.css",
+          "propriete": "width",
+          "valeur": "^\\s*25%\\s*$",
+          "label": "largeur 25 %"
+        },
+        {
+          "type": "css",
+          "pts": 1,
+          "fichier": "design.css",
+          "propriete": "height",
+          "valeur": "^\\s*420px\\s*$",
+          "label": "hauteur 420px"
+        },
+        {
+          "type": "ou",
+          "pts": 1,
+          "label": "float: right",
+          "regles": [
+            {
+              "type": "css",
+              "pts": 1,
+              "fichier": "design.css",
+              "propriete": "float",
+              "valeur": "^\\s*right\\s*$"
+            },
+            {
+              "type": "css",
+              "pts": 1,
+              "fichier": "design.css",
+              "propriete": "right",
+              "valeur": "^\\s*0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AC",
+      "colonne": "AC",
+      "etape": "Questions 3 et 4 – Liaison CSS et disposition",
+      "question": "3 et 4",
+      "sousQuestion": "",
+      "libelle": "Q4 : Zone 4 (74 %, 420 px, à gauche)",
+      "points": 0.5,
+      "regles": [
+        {
+          "type": "css",
+          "pts": 1,
+          "fichier": "design.css",
+          "propriete": "width",
+          "valeur": "^\\s*74%\\s*$",
+          "label": "largeur 74 %"
+        },
+        {
+          "type": "css",
+          "pts": 1,
+          "fichier": "design.css",
+          "propriete": "height",
+          "valeur": "^\\s*420px\\s*$",
+          "label": "hauteur 420px"
+        },
+        {
+          "type": "ou",
+          "pts": 1,
+          "label": "float: left",
+          "regles": [
+            {
+              "type": "css",
+              "pts": 1,
+              "fichier": "design.css",
+              "propriete": "float",
+              "valeur": "^\\s*left\\s*$"
+            },
+            {
+              "type": "css",
+              "pts": 1,
+              "fichier": "design.css",
+              "propriete": "left",
+              "valeur": "^\\s*0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AD",
+      "colonne": "AD",
+      "etape": "Questions 3 et 4 – Liaison CSS et disposition",
+      "question": "3 et 4",
+      "sousQuestion": "",
+      "libelle": "Q4 : Zone 5 (100 %, 60 px)",
+      "points": 0.5,
+      "regles": [
+        {
+          "type": "css",
+          "pts": 1,
+          "fichier": "design.css",
+          "propriete": "width",
+          "valeur": "^\\s*100%\\s*$",
+          "label": "largeur 100 %"
+        },
+        {
+          "type": "css",
+          "pts": 1,
+          "fichier": "design.css",
+          "propriete": "height",
+          "valeur": "^\\s*60px\\s*$",
+          "label": "hauteur 60px"
+        }
+      ]
+    },
+    {
+      "id": "AE",
+      "colonne": "AE",
+      "etape": "Question 5 – Mises en forme CSS",
+      "question": "5",
+      "sousQuestion": "",
+      "libelle": "Tous les objets : Georgia sur *",
+      "points": 1,
+      "regles": [
+        {
+          "type": "css",
+          "pts": 1,
+          "fichier": "design.css",
+          "propriete": "font-family",
+          "valeur": "georgia",
+          "label": "police Georgia déclarée"
+        },
+        {
+          "type": "css",
+          "pts": 1,
+          "fichier": "design.css",
+          "propriete": "font-family",
+          "valeur": "georgia",
+          "selecteurs": [
+            "\\*"
+          ],
+          "label": "appliquée au sélecteur *",
+          "souple": {
+            "type": "css",
+            "pts": 1,
+            "fichier": "design.css",
+            "propriete": "font-family",
+            "valeur": "georgia",
+            "selecteurs": [
+              "body"
+            ],
+            "label": "body accepté (héritage)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "AF",
+      "colonne": "AF",
+      "etape": "Question 5 – Mises en forme CSS",
+      "question": "5",
+      "sousQuestion": "",
+      "libelle": "h1 : taille 22px",
+      "points": 0.5,
+      "regles": [
+        {
+          "type": "css",
+          "pts": 1,
+          "fichier": "design.css",
+          "propriete": "font-size",
+          "valeur": "^\\s*22px\\s*$",
+          "selecteurs": [
+            "h1"
+          ],
+          "label": "h1 { font-size: 22px }"
+        }
+      ]
+    },
+    {
+      "id": "AG",
+      "colonne": "AG",
+      "etape": "Question 5 – Mises en forme CSS",
+      "question": "5",
+      "sousQuestion": "",
+      "libelle": "h1 : gras",
+      "points": 0.5,
+      "regles": [
+        {
+          "type": "css",
+          "pts": 1,
+          "fichier": "design.css",
+          "propriete": "font-weight",
+          "valeur": "^\\s*(bold|700)\\s*$",
+          "selecteurs": [
+            "h1"
+          ],
+          "label": "h1 { font-weight: bold }"
+        }
+      ]
+    },
+    {
+      "id": "AH",
+      "colonne": "AH",
+      "etape": "Question 5 – Mises en forme CSS",
+      "question": "5",
+      "sousQuestion": "",
+      "libelle": "h1 : italique",
+      "points": 0.5,
+      "regles": [
+        {
+          "type": "css",
+          "pts": 1,
+          "fichier": "design.css",
+          "propriete": "font-style",
+          "valeur": "^\\s*italic\\s*$",
+          "selecteurs": [
+            "h1"
+          ],
+          "label": "h1 { font-style: italic }"
+        }
+      ]
+    },
+    {
+      "id": "AI",
+      "colonne": "AI",
+      "etape": "Question 5 – Mises en forme CSS",
+      "question": "5",
+      "sousQuestion": "",
+      "libelle": "h1 : marge 0 0 0 80px",
+      "points": 0.5,
+      "regles": [
+        {
+          "type": "ou",
+          "pts": 1,
+          "label": "margin: 0 0 0 80px",
+          "regles": [
+            {
+              "type": "css",
+              "pts": 1,
+              "fichier": "design.css",
+              "propriete": "margin",
+              "valeur": "^\\s*0(px)?\\s+0(px)?\\s+0(px)?\\s+80px\\s*$",
+              "selecteurs": [
+                "h1"
+              ]
+            },
+            {
+              "type": "css",
+              "pts": 1,
+              "fichier": "design.css",
+              "propriete": "margin",
+              "valeur": "^\\s*0(px)?\\s+0(px)?\\s+0(px)?\\s+100px\\s*$",
+              "selecteurs": [
+                "h1"
+              ]
+            },
+            {
+              "type": "css",
+              "pts": 1,
+              "fichier": "design.css",
+              "propriete": "margin",
+              "valeur": "^\\s*0(px)?\\s+0(px)?\\s+0(px)?\\s+100px\\s*$",
+              "selecteurs": [
+                "a"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AJ",
+      "colonne": "AJ",
+      "etape": "Question 5 – Mises en forme CSS",
+      "question": "5",
+      "sousQuestion": "",
+      "libelle": "Liens visités : #d2691e",
+      "points": 1,
+      "regles": [
+        {
+          "type": "css",
+          "pts": 1,
+          "fichier": "design.css",
+          "propriete": "color",
+          "valeur": "#d2691e",
+          "selecteurs": [
+            ":visited"
+          ],
+          "label": "a:visited { color: #d2691e }"
+        }
+      ]
+    },
+    {
+      "id": "AK",
+      "colonne": "AK",
+      "etape": "Question 5 – Mises en forme CSS",
+      "question": "5",
+      "sousQuestion": "",
+      "libelle": "Premier élément de la navigation : id + #ffe4b5",
+      "points": 1,
+      "regles": [
+        {
+          "type": "html",
+          "pts": 1,
+          "fichier": "index.html",
+          "selecteur": "nav li[id]",
+          "label": "id sur un li de la navigation"
+        },
+        {
+          "type": "css",
+          "pts": 1,
+          "fichier": "design.css",
+          "propriete": "background(-color)?",
+          "valeur": "#ffe4b5",
+          "label": "fond #ffe4b5"
+        }
+      ]
+    },
+    {
+      "id": "AL",
+      "colonne": "AL",
+      "etape": "Question 5 – Mises en forme CSS",
+      "question": "5",
+      "sousQuestion": "",
+      "libelle": "Champs text : border-radius 10px",
+      "points": 1,
+      "regles": [
+        {
+          "type": "css",
+          "pts": 1,
+          "fichier": "design.css",
+          "propriete": "border-radius",
+          "valeur": "^\\s*10px\\s*$",
+          "label": "border-radius: 10px"
+        },
+        {
+          "type": "css",
+          "pts": 1,
+          "fichier": "design.css",
+          "propriete": "border-radius",
+          "valeur": "^\\s*10px\\s*$",
+          "selecteurs": [
+            "input"
+          ],
+          "label": "appliqué aux champs input"
+        }
+      ]
+    },
+    {
+      "id": "AM",
+      "colonne": "AM",
+      "etape": "Question 5 – Mises en forme CSS",
+      "question": "5",
+      "sousQuestion": "",
+      "libelle": "Focus : sélecteur input:focus",
+      "points": 0.5,
+      "regles": [
+        {
+          "type": "css",
+          "pts": 1,
+          "fichier": "design.css",
+          "propriete": ".+",
+          "selecteurs": [
+            ":focus"
+          ],
+          "label": "règle input:focus"
+        }
+      ]
+    },
+    {
+      "id": "AN",
+      "colonne": "AN",
+      "etape": "Question 5 – Mises en forme CSS",
+      "question": "5",
+      "sousQuestion": "",
+      "libelle": "Focus : box-shadow 5px -5px",
+      "points": 0.5,
+      "regles": [
+        {
+          "type": "css",
+          "pts": 1,
+          "fichier": "design.css",
+          "propriete": "box-shadow",
+          "valeur": "^\\s*5px\\s+-5px",
+          "selecteurs": [
+            ":focus"
+          ],
+          "label": "box-shadow: 5px -5px …"
+        }
+      ]
+    },
+    {
+      "id": "AO",
+      "colonne": "AO",
+      "etape": "Question 5 – Mises en forme CSS",
+      "question": "5",
+      "sousQuestion": "",
+      "libelle": "Obligatoires : sélecteur input[required]",
+      "points": 0.5,
+      "regles": [
+        {
+          "type": "css",
+          "pts": 1,
+          "fichier": "design.css",
+          "propriete": ".+",
+          "selecteurs": [
+            "\\[required\\]|:required"
+          ],
+          "label": "règle input[required]"
+        }
+      ]
+    },
+    {
+      "id": "AP",
+      "colonne": "AP",
+      "etape": "Question 5 – Mises en forme CSS",
+      "question": "5",
+      "sousQuestion": "",
+      "libelle": "Obligatoires : border 3px solid green",
+      "points": 0.5,
+      "regles": [
+        {
+          "type": "css",
+          "pts": 1,
+          "fichier": "design.css",
+          "propriete": "border",
+          "valeur": "^(?=.*\\b3px)(?=.*\\bsolid)(?=.*(green|#008000|#080\\b|rgb\\(\\s*0\\s*,\\s*128\\s*,\\s*0\\s*\\)))",
+          "selecteurs": [
+            "\\[required\\]|:required"
+          ],
+          "label": "border: 3px solid green"
+        }
+      ]
+    },
+    {
+      "id": "AQ",
+      "colonne": "AQ",
+      "etape": "Question 5 – Mises en forme CSS",
+      "question": "5",
+      "sousQuestion": "",
+      "libelle": "Bouton survolé : scale(1.1)",
+      "points": 1,
+      "regles": [
+        {
+          "type": "css",
+          "pts": 1,
+          "fichier": "design.css",
+          "propriete": "transform",
+          "valeur": "scale\\(\\s*(1\\.1\\d*|110%)\\s*\\)",
+          "selecteurs": [
+            ":hover"
+          ],
+          "label": "button:hover { transform: scale(1.1) }"
+        }
+      ]
+    },
+    {
+      "id": "AR",
+      "colonne": "AR",
+      "etape": "Question 5 – Mises en forme CSS",
+      "question": "5",
+      "sousQuestion": "",
+      "libelle": "Bouton : transition 0.5s",
+      "points": 1,
+      "regles": [
+        {
+          "type": "css",
+          "pts": 1,
+          "fichier": "design.css",
+          "propriete": "transition(-duration)?",
+          "valeur": "(^|[\\s,])(0?\\.5s|500ms)",
+          "label": "transition de 0.5s"
+        }
+      ]
+    },
+    {
+      "id": "AS",
+      "colonne": "AS",
+      "etape": "Question 6 – Fonctions JavaScript",
+      "question": "6",
+      "sousQuestion": "afficher()",
+      "libelle": "Appel onload sur body",
+      "points": 0.5,
+      "regles": [
+        {
+          "type": "html",
+          "pts": 1,
+          "fichier": "reservation.html",
+          "selecteur": "body[onload]",
+          "motif": "afficher\\s*\\(",
+          "ailleurs": "*",
+          "label": "body onload=\"afficher()\""
+        }
+      ]
+    },
+    {
+      "id": "AT",
+      "colonne": "AT",
+      "etape": "Question 6 – Fonctions JavaScript",
+      "question": "6",
+      "sousQuestion": "afficher()",
+      "libelle": "Date courante, comparaison avec 6 et 7",
+      "points": 1,
+      "regles": [
+        {
+          "type": "js",
+          "pts": 1,
+          "fichier": "reservation.js",
+          "fonction": "afficher",
+          "motif": "new\\s+Date\\s*\\(",
+          "label": "new Date()"
+        },
+        {
+          "type": "js",
+          "pts": 1,
+          "fichier": "reservation.js",
+          "fonction": "afficher",
+          "motif": "getMonth\\s*\\(",
+          "label": "getMonth()"
+        },
+        {
+          "type": "js",
+          "pts": 1,
+          "fichier": "reservation.js",
+          "fonction": "afficher",
+          "motif": "(\\b6\\b[\\s\\S]*\\b7\\b)|(\\b7\\b[\\s\\S]*\\b8\\b)",
+          "label": "mois comparé à 6 et 7 (ou 7 et 8 avec +1)"
+        }
+      ]
+    },
+    {
+      "id": "AU",
+      "colonne": "AU",
+      "etape": "Question 6 – Fonctions JavaScript",
+      "question": "6",
+      "sousQuestion": "afficher()",
+      "libelle": "Texte « Ce sont les vacances d'été » dans prg",
+      "points": 1,
+      "regles": [
+        {
+          "type": "js",
+          "pts": 1,
+          "fichier": "reservation.js",
+          "fonction": "afficher",
+          "motif": "vacances",
+          "label": "texte « vacances d'été »"
+        },
+        {
+          "type": "js",
+          "pts": 1,
+          "fichier": "reservation.js",
+          "fonction": "afficher",
+          "motif": "getElementById\\s*\\(\\s*[\"']prg[\"']\\s*\\)",
+          "label": "élément #prg"
+        },
+        {
+          "type": "js",
+          "pts": 1,
+          "fichier": "reservation.js",
+          "fonction": "afficher",
+          "motif": "innerHTML\\s*=",
+          "label": "écriture avec innerHTML",
+          "souple": {
+            "type": "js",
+            "fichier": "reservation.js",
+            "fonction": "afficher",
+            "motif": "(textContent|innerText)\\s*=",
+            "label": "textContent accepté"
+          }
+        }
+      ]
+    },
+    {
+      "id": "AV",
+      "colonne": "AV",
+      "etape": "Question 6 – Fonctions JavaScript",
+      "question": "6",
+      "sousQuestion": "afficher()",
+      "libelle": "Sinon année courante dans prg",
+      "points": 0.5,
+      "regles": [
+        {
+          "type": "js",
+          "pts": 1,
+          "fichier": "reservation.js",
+          "fonction": "afficher",
+          "motif": "getFullYear\\s*\\(",
+          "label": "getFullYear()"
+        },
+        {
+          "type": "js",
+          "pts": 1,
+          "fichier": "reservation.js",
+          "fonction": "afficher",
+          "motif": "\\belse\\b|\\?[^:]*:",
+          "label": "else (ou opérateur ternaire)"
+        }
+      ]
+    },
+    {
+      "id": "AW",
+      "colonne": "AW",
+      "etape": "Question 6 – Fonctions JavaScript",
+      "question": "6",
+      "sousQuestion": "Compter()",
+      "libelle": "Appel oninput",
+      "points": 0.5,
+      "regles": [
+        {
+          "type": "html",
+          "pts": 1,
+          "fichier": "reservation.html",
+          "selecteur": "textarea[oninput]",
+          "motif": "compter\\s*\\(",
+          "ailleurs": "*",
+          "label": "textarea oninput=\"Compter()\"",
+          "souple": {
+            "type": "html",
+            "pts": 1,
+            "fichier": "reservation.html",
+            "selecteur": "textarea[onkeyup], textarea[onkeydown], textarea[onkeypress]",
+            "motif": "compter\\s*\\(",
+            "label": "onkeyup accepté"
+          }
+        }
+      ]
+    },
+    {
+      "id": "AX",
+      "colonne": "AX",
+      "etape": "Question 6 – Fonctions JavaScript",
+      "question": "6",
+      "sousQuestion": "Compter()",
+      "libelle": "Calcul 150 − message.value.length",
+      "points": 1,
+      "regles": [
+        {
+          "type": "js",
+          "pts": 1,
+          "fichier": "reservation.js",
+          "fonction": "compter",
+          "motif": "150\\s*-",
+          "label": "150 − …"
+        },
+        {
+          "type": "js",
+          "pts": 1,
+          "fichier": "reservation.js",
+          "fonction": "compter",
+          "motif": "value\\s*\\.\\s*length|\\.length",
+          "label": "message.value.length"
+        }
+      ]
+    },
+    {
+      "id": "AY",
+      "colonne": "AY",
+      "etape": "Question 6 – Fonctions JavaScript",
+      "question": "6",
+      "sousQuestion": "Compter()",
+      "libelle": "Affichage dans l'élément reste",
+      "points": 0.5,
+      "regles": [
+        {
+          "type": "js",
+          "pts": 1,
+          "fichier": "reservation.js",
+          "fonction": "compter",
+          "motif": "getElementById\\s*\\(\\s*[\"']reste[\"']\\s*\\)",
+          "label": "élément #reste"
+        },
+        {
+          "type": "js",
+          "pts": 1,
+          "fichier": "reservation.js",
+          "fonction": "compter",
+          "motif": "innerHTML\\s*=",
+          "label": "écriture avec innerHTML",
+          "souple": {
+            "type": "js",
+            "fichier": "reservation.js",
+            "fonction": "compter",
+            "motif": "(textContent|innerText)\\s*=",
+            "label": "textContent accepté"
+          }
+        }
+      ]
+    },
+    {
+      "id": "AZ",
+      "colonne": "AZ",
+      "etape": "Question 6 – Fonctions JavaScript",
+      "question": "6",
+      "sousQuestion": "Compter()",
+      "libelle": "Seuil < 20 : texte en rouge",
+      "points": 1,
+      "regles": [
+        {
+          "type": "js",
+          "pts": 1,
+          "fichier": "reservation.js",
+          "fonction": "compter",
+          "motif": "<\\s*20|20\\s*>|<=\\s*19|19\\s*>=",
+          "label": "test du seuil 20"
+        },
+        {
+          "type": "js",
+          "pts": 1,
+          "fichier": "reservation.js",
+          "fonction": "compter",
+          "motif": "style\\s*\\.\\s*color\\s*=\\s*[\"'](red|#f00|#ff0000|rgb\\(\\s*255)",
+          "label": "style.color = \"red\""
+        }
+      ]
+    },
+    {
+      "id": "BA",
+      "colonne": "BA",
+      "etape": "Question 6 – Fonctions JavaScript",
+      "question": "6",
+      "sousQuestion": "Basculer()",
+      "libelle": "Appel onclick sur le bouton",
+      "points": 0.5,
+      "regles": [
+        {
+          "type": "html",
+          "pts": 1,
+          "fichier": "reservation.html",
+          "selecteur": "input[onclick], button[onclick]",
+          "motif": "basculer\\s*\\(",
+          "ailleurs": "*",
+          "label": "onclick=\"Basculer()\""
+        }
+      ]
+    },
+    {
+      "id": "BB",
+      "colonne": "BB",
+      "etape": "Question 6 – Fonctions JavaScript",
+      "question": "6",
+      "sousQuestion": "Basculer()",
+      "libelle": "Test de l'état",
+      "points": 1,
+      "regles": [
+        {
+          "type": "js",
+          "pts": 1,
+          "fichier": "reservation.js",
+          "fonction": "basculer",
+          "motif": "\\bif\\b\\s*\\(",
+          "label": "structure conditionnelle if"
+        },
+        {
+          "type": "js",
+          "pts": 1,
+          "fichier": "reservation.js",
+          "fonction": "basculer",
+          "motif": "(==|!=)\\s*[\"'](afficher|masquer|password|text)[\"']",
+          "label": "état comparé (Afficher/Masquer ou password/text)"
+        }
+      ]
+    },
+    {
+      "id": "BC",
+      "colonne": "BC",
+      "etape": "Question 6 – Fonctions JavaScript",
+      "question": "6",
+      "sousQuestion": "Basculer()",
+      "libelle": "Alternance « Afficher » / « Masquer »",
+      "points": 1,
+      "regles": [
+        {
+          "type": "js",
+          "pts": 1,
+          "fichier": "reservation.js",
+          "fonction": "basculer",
+          "motif": "[\"']Afficher[\"']",
+          "label": "texte « Afficher »"
+        },
+        {
+          "type": "js",
+          "pts": 1,
+          "fichier": "reservation.js",
+          "fonction": "basculer",
+          "motif": "[\"']Masquer[\"']",
+          "label": "texte « Masquer »"
+        },
+        {
+          "type": "js",
+          "pts": 1,
+          "fichier": "reservation.js",
+          "fonction": "basculer",
+          "motif": "(value|innerHTML)\\s*=\\s*[\"'](afficher|masquer)",
+          "label": "modification du texte du bouton"
+        }
+      ]
+    },
+    {
+      "id": "BD",
+      "colonne": "BD",
+      "etape": "Question 6 – Fonctions JavaScript",
+      "question": "6",
+      "sousQuestion": "Basculer()",
+      "libelle": "Cohérence : type password / text",
+      "points": 0.5,
+      "regles": [
+        {
+          "type": "js",
+          "pts": 1,
+          "fichier": "reservation.js",
+          "fonction": "basculer",
+          "motif": "\\.type\\s*=\\s*[\"'](text|password)[\"']",
+          "label": "type du champ basculé (password ↔ text)"
+        }
+      ]
+    },
+    {
+      "id": "BE",
+      "colonne": "BE",
+      "etape": "Question 6 – Fonctions JavaScript",
+      "question": "6",
+      "sousQuestion": "Valider()",
+      "libelle": "Appel onsubmit=\"return Valider()\"",
+      "points": 0.5,
+      "regles": [
+        {
+          "type": "html",
+          "pts": 1,
+          "fichier": "reservation.html",
+          "selecteur": "form[onsubmit]",
+          "motif": "valider\\s*\\(",
+          "exige": "return\\s+valider",
+          "ailleurs": "*",
+          "label": "onsubmit=\"return Valider()\""
+        }
+      ]
+    },
+    {
+      "id": "BF",
+      "colonne": "BF",
+      "etape": "Question 6 – Fonctions JavaScript",
+      "question": "6",
+      "sousQuestion": "Valider()",
+      "libelle": "Contrôle lettres et espaces",
+      "points": 1,
+      "regles": [
+        {
+          "type": "js",
+          "pts": 1,
+          "fichier": "reservation.js",
+          "fonction": "valider",
+          "motif": "\\b(for|while)\\b",
+          "label": "parcours des caractères (boucle)",
+          "souple": {
+            "type": "js",
+            "pts": 1,
+            "fichier": "reservation.js",
+            "fonction": "valider",
+            "motif": "\\.test\\s*\\(|\\.match\\s*\\(|RegExp|/\\^?\\[",
+            "label": "expression régulière (hors annexe, acceptée sans boucle)"
+          }
+        },
+        {
+          "type": "js",
+          "pts": 1,
+          "fichier": "reservation.js",
+          "fonction": "valider",
+          "motif": "charCodeAt\\s*\\(|indexOf\\s*\\(|\\[\\s*\\w+\\s*\\]\\s*(>=|<=|>|<|==|!=)|(>=|<=|>|<|==|!=)\\s*[\"'][^\"']?[\"']|toLowerCase\\s*\\(|toUpperCase\\s*\\(",
+          "label": "test de chaque caractère (lettre ou espace)",
+          "souple": {
+            "type": "js",
+            "pts": 1,
+            "fichier": "reservation.js",
+            "fonction": "valider",
+            "motif": "\\.test\\s*\\(|\\.match\\s*\\(|RegExp|/\\^?\\[",
+            "label": "expression régulière (hors annexe, acceptée)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "BG",
+      "colonne": "BG",
+      "etape": "Question 6 – Fonctions JavaScript",
+      "question": "6",
+      "sousQuestion": "Valider()",
+      "libelle": "Retourne false / true",
+      "points": 1,
+      "regles": [
+        {
+          "type": "js",
+          "pts": 1,
+          "fichier": "reservation.js",
+          "fonction": "valider",
+          "motif": "return\\s*\\(?\\s*false",
+          "label": "return false"
+        },
+        {
+          "type": "js",
+          "pts": 1,
+          "fichier": "reservation.js",
+          "fonction": "valider",
+          "motif": "return\\s*\\(?\\s*true",
+          "label": "return true"
+        }
+      ]
+    },
+    {
+      "id": "BH",
+      "colonne": "BH",
+      "etape": "Question 6 – Fonctions JavaScript",
+      "question": "6",
+      "sousQuestion": "Valider()",
+      "libelle": "Message d'erreur",
+      "points": 0.5,
+      "regles": [
+        {
+          "type": "ou",
+          "pts": 1,
+          "label": "message d'erreur affiché",
+          "regles": [
+            {
+              "type": "js",
+              "pts": 1,
+              "fichier": "reservation.js",
+              "fonction": "valider",
+              "motif": "alert\\s*\\(",
+              "label": "alert()"
+            },
+            {
+              "type": "js",
+              "pts": 1,
+              "fichier": "reservation.js",
+              "fonction": "valider",
+              "motif": "innerHTML\\s*=",
+              "label": "innerHTML"
+            },
+            {
+              "type": "js",
+              "pts": 1,
+              "fichier": "reservation.js",
+              "fonction": "valider",
+              "motif": "(textContent|innerText)\\s*=",
+              "label": "textContent (hors annexe)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
