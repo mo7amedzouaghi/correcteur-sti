@@ -8,8 +8,11 @@
  * Types de règles :
  *  fichier  { fichier }                         le fichier existe
  *  regex    { fichier, motif | motifs[], flags, min, proportionnel, sansCommentaires }
- *  html     { fichier, selecteur, min, texte, motif, cibleIframe }
+ *  html     { fichier, selecteur, min, texte, motif, cibleIframe, ailleurs, exige }
+ *           ailleurs : sélecteur où chercher l'attribut/l'appel s'il est au mauvais emplacement (−0,25)
+ *           exige    : motif complet attendu sur l'élément trouvé (ex. return Valider()) ; absent => −0,25
  *  css      { fichier, propriete, valeur, selecteurs[] }   déclaration (+ application)
+ *           sélecteur, propriété ou valeur faux : −0,25 par élément faux (ctx.cssParErreur, défaut actif)
  *  js       { fichier, fonction, motif }        fonction présente (+ motif dans son corps)
  *  ou       { regles[] }                        une des solutions équivalentes suffit
  *  et       { regles[] }                        toutes doivent être vraies
@@ -60,7 +63,12 @@ function fichiersCorrespondants(ctx, motifFichier) {
     for (const f of parExt) {
       const base = f.rel.split('/').pop().replace(/\.[^.]+$/, '');
       const d = distance(base, cible);
-      if (d <= seuilProche(base, cible) && d < meilleureDist) { meilleur = f; meilleureDist = d; }
+      // nom raccourci (reserve.html pour reservation.html) : début commun d'au moins 6 lettres accepté
+      const a = normNom(base), b = normNom(cible);
+      let k = 0; while (k < a.length && k < b.length && a[k] === b[k]) k++;
+      const prefixe = k >= 6;
+      const dd = prefixe ? Math.min(d, seuilProche(base, cible)) : d;
+      if (dd <= seuilProche(base, cible) && dd < meilleureDist) { meilleur = f; meilleureDist = dd; }
     }
     // à défaut de nom proche, un seul fichier de cette extension dans la copie ne peut être que celui-là
     // (fichier renommé sans rapport : code.js, decor.css…) — jamais pour .html (plusieurs pages attendues).
@@ -106,6 +114,13 @@ function parserCss(texte) {
     regles.push({ selecteurs, decls });
   }
   return regles;
+}
+function cleCss(selecteurs, d) { return (selecteurs.join(',') + '|' + d.prop + '|' + d.val).toLowerCase().replace(/\s+/g, ''); }
+/** Déclarations présentes dans le CSS fourni aux élèves (texte du fichier de départ). */
+function declarationsFournies(texte) {
+  const set = new Set();
+  for (const rg of parserCss(texte)) for (const d of rg.decls) set.add(cleCss(rg.selecteurs, d));
+  return set;
 }
 function tokensSelecteur(sel) { return (sel.match(/[.#][\w-]+/g) || []).map(t => t.slice(1)); }
 function selecteurCorrespond(sel, cible) {
@@ -153,6 +168,31 @@ function champParLibelle($, libelleRx, tagCible) {
     }
   });
   return trouve;
+}
+
+// Principe CSS : −0,25 par élément faux (sélecteur, propriété ou valeur). Cherche la règle de l'élève la plus
+// proche de la règle attendue ; tentative reconnue si 2 éléments sur 3 sont justes, ou si la valeur attendue
+// (caractéristique) ou la propriété attendue (précise) est présente avec un seul autre élément faux.
+function tentativeCss(regles, rxP, rxV, cible, propPrecise) {
+  let best = null;
+  const distinctive = rxV && !/^[\s\\^$s*()0-9.px%|?:-]*$/.test(rxV.source.replace(/\\[sdb]/g, ''));
+  for (const rg of regles) {
+    const selOK = cible == null ? true : rg.selecteurs.some(s => selecteurCorrespondTolerant(s, cible));
+    for (const d of rg.decls) {
+      const propOK = rxP.test(d.prop), valOK = rxV ? rxV.test(d.val) : null;
+      if (valOK === null && !selOK) continue;               // sans valeur attendue, seul le sélecteur compte
+      const n = (selOK ? 0 : 1) + (propOK ? 0 : 1) + (valOK === false ? 1 : 0);
+      if (n === 0) continue;
+      // valeur « caractéristique » : couleur, durée, mot-clé… (pas une simple longueur comme 10px ou 0)
+      const valCar = valOK && rxV && distinctive;
+      // sans sélecteur attendu, seule une valeur caractéristique sous une autre propriété est une tentative
+      const reconnu = cible == null ? (valCar && !propOK) : (n === 1 || (n === 2 && valCar));
+      if (!reconnu) continue;
+      if (!best || n < best.n) best = { n, txt: `${rg.selecteurs.join(',')} { ${d.prop}: ${d.val} }`,
+        faux: [!selOK && 'sélecteur', !propOK && 'propriété', valOK === false && 'valeur'].filter(Boolean) };
+    }
+  }
+  return best;
 }
 
 // ---------- JS : extraire le corps d'une fonction ----------
@@ -238,7 +278,7 @@ function evaluerRegle(r, ctx) {
       case 'html': {
         const fs = fichiersCorrespondants(ctx, r.fichier);
         if (!fs.length) return { ok: false, info: 'fichier absent : ' + r.fichier };
-        let trouve = 0, approx = false;
+        let trouve = 0, approx = false, mauvaisEndroit = null, incomplet = null;
         for (const f of fs) {
           // A5 : casse tolérée => document et sélecteur comparés en minuscules
           const src = contenu(f, true);
@@ -261,9 +301,34 @@ function evaluerRegle(r, ctx) {
             const trouves = champParLibelle($, mkRegex(r.libelle, 'i', ctx), r.tagCible);
             els = trouves.toArray(); approx = els.length > 0;
           }
+          if (r.exige && els.length) {
+            const rxE = mkRegex(r.exige, r.flags, ctx);
+            const complets = els.filter(e => { rxE.lastIndex = 0; return rxE.test($.html(e)); });
+            if (!complets.length && !incomplet) incomplet = `« ${r.selecteur} » trouvé mais incomplet (${r.exige.replace(/\\s[*+]/g, ' ')})`;
+            els = complets.length ? complets : els;
+            if (complets.length) incomplet = null;
+          }
+          // attribut / appel présent mais au mauvais emplacement (autre balise, autre événement) : −0,25
+          if (!els.length && r.ailleurs && !mauvaisEndroit) {
+            const rxM = r.motif ? mkRegex(r.motif, r.flags, ctx) : null;
+            const hors = $(r.ailleurs).toArray().filter(e => {
+              if (!rxM) return true;
+              const attrs = Object.entries(e.attribs || {}).map(([k, v]) => `${k}="${v}"`).join(' ');
+              rxM.lastIndex = 0; return rxM.test(attrs);
+            });
+            if (hors.length) {
+              const e = hors[0];
+              const attr = Object.entries(e.attribs || {}).find(([k, v]) => rxM ? (rxM.lastIndex = 0, rxM.test(`${k}="${v}"`)) : k !== 'type' && r.ailleurs.includes('[' + k));
+              mauvaisEndroit = `trouvé sur <${e.tagName}${attr ? ' ' + attr[0] + '="' + attr[1] + '"' : ''}> (mauvais emplacement)`;
+            }
+          }
           trouve = Math.max(trouve, els.length);
         }
         const min = r.min || 1;
+        if (trouve < min && mauvaisEndroit && ctx.emplacementParErreur !== false)
+          return { ok: false, erreurs: 1, info: `${mauvaisEndroit} : −${ctx.penaliteCss || 0.25}` };
+        if (trouve >= min && incomplet && ctx.emplacementParErreur !== false)
+          return { ok: false, erreurs: 1, info: `${incomplet} : −${ctx.penaliteCss || 0.25}` };
         const suffixe = approx ? ' (identifiant/libellé approché accepté)' : '';
         if (r.proportionnel) return { ok: trouve >= min, fraction: Math.min(trouve / min, 1), info: `${trouve}/${min} élément(s) « ${r.selecteur} »${suffixe}` };
         return { ok: trouve >= min, info: `${trouve} élément(s) « ${r.selecteur} »${suffixe}` };
@@ -271,14 +336,33 @@ function evaluerRegle(r, ctx) {
       case 'css': {
         const fs = fichiersCorrespondants(ctx, r.fichier || '*.css');
         if (!fs.length) return { ok: false, info: 'feuille de style absente' };
+        // déclarations du fichier CSS fourni avec le sujet : jamais retenues comme tentative partielle de l'élève
+        const fourni = ctx.cssFourni instanceof Set ? ctx.cssFourni : null;
         const regles = fs.flatMap(f => parserCss(f.texte));
+        // les tentatives partielles (−0,25 par erreur) ne se cherchent que dans le code écrit par l'élève
+        const reglesEleve = fourni ? regles.map(rg => ({ ...rg, decls: rg.decls.filter(d => !fourni.has(cleCss(rg.selecteurs, d))) }))
+          .filter(rg => rg.decls.length) : regles;
         const rxP = new RegExp('^(' + r.propriete + ')$', 'i');
         const rxV = r.valeur ? new RegExp(r.valeur, 'i') : null;
+        const propPrecise = !/^\.[*+]$/.test(r.propriete);
+        const pen = ctx.penaliteCss || 0.25;
         const candidates = regles.filter(rg => rg.decls.some(d => rxP.test(d.prop) && (!rxV || rxV.test(d.val))));
         if (!r.selecteurs || !r.selecteurs.length) {
-          return { ok: candidates.length > 0, info: candidates.length ? 'déclaré dans : ' + candidates.map(c => c.selecteurs.join(',')).join(' | ') : 'déclaration absente' };
+          if (candidates.length) return { ok: true, info: 'déclaré dans : ' + candidates.map(c => c.selecteurs.join(',')).join(' | ') };
+          const t = ctx.cssParErreur !== false && tentativeCss(reglesEleve, rxP, rxV, null, propPrecise);
+          if (t) return { ok: false, erreurs: t.n, info: `${t.txt} → ${t.faux.join(' + ')} faux (−${pen} par erreur)` };
+          return { ok: false, info: 'déclaration absente' };
         }
         const manquants = r.selecteurs.filter(c => !candidates.some(rg => rg.selecteurs.some(s => selecteurCorrespondTolerant(s, c))));
+        if (manquants.length && ctx.cssParErreur !== false) {
+          let erreurs = 0; const details = []; let introuvable = false;
+          for (const c of manquants) {
+            const t = tentativeCss(reglesEleve, rxP, rxV, c, propPrecise);
+            if (!t) { introuvable = true; break; }
+            erreurs += t.n; details.push(`${t.txt} → ${t.faux.join(' + ')} faux`);
+          }
+          if (!introuvable) return { ok: false, erreurs, info: details.join(' ; ') + ` (−${pen} par erreur)` };
+        }
         return { ok: manquants.length === 0, fraction: (r.selecteurs.length - manquants.length) / r.selecteurs.length,
           info: manquants.length ? 'non appliqué à : ' + manquants.join(', ') : 'appliqué à : ' + r.selecteurs.join(', ') };
       }
@@ -320,7 +404,10 @@ function evaluerRegle(r, ctx) {
       case 'ou': {
         const res = r.regles.map(x => evaluerRegle(x, ctx));
         const ok = res.find(x => x.ok);
-        return ok ? { ok: true, info: ok.info } : { ok: false, fraction: Math.max(0, ...res.map(x => x.fraction || 0)), info: res.map(x => x.info).join(' / ') };
+        if (ok) return { ok: true, info: ok.info };
+        const tent = res.filter(x => x.erreurs != null).sort((a, b) => a.erreurs - b.erreurs)[0];
+        if (tent) return { ok: false, erreurs: tent.erreurs, info: tent.info };
+        return { ok: false, fraction: Math.max(0, ...res.map(x => x.fraction || 0)), info: res.map(x => x.info).join(' / ') };
       }
       case 'et': {
         const res = r.regles.map(x => evaluerRegle(x, ctx));
@@ -339,7 +426,7 @@ function evaluerRegle(r, ctx) {
 
 function arrondir(x, pas) { pas = pas || 0.25; return Math.round(x / pas + 1e-9) * pas; }
 // tolérance maximale : chaque critère est arrondi au quart de point SUPÉRIEUR (jamais défavorable à l'élève)
-function arrondirSuperieur(x, pas) { pas = pas || 0.25; return Math.ceil(x / pas - 1e-9) * pas; }
+function arrondirSuperieur(x, pas) { pas = pas || 0.25; return Math.ceil(x / pas - 1e-9) * pas || 0; } // || 0 : jamais -0
 
 /**
  * Évalue un critère. Retourne { points, max, details[], manuel, observations[] }.
@@ -353,10 +440,16 @@ function evaluerCritere(crit, ctx) {
   }
   let total = 0, obtenu = 0;
   const details = [];
+  const totalPts = regles.reduce((a, r) => a + (r.pts == null ? 1 : r.pts), 0);
   for (const r of regles) {
     const pts = r.pts == null ? 1 : r.pts;
     total += pts;
     let res = evaluerRegle(r, ctx);
+    // CSS : erreurs comptées (sélecteur / propriété / valeur) => −0,25 chacune sur la part du critère, plancher 0
+    if (!res.ok && res.erreurs != null) {
+      const partPts = crit.points * pts / totalPts;
+      res.fraction = partPts > 0 ? Math.max(0, (partPts - res.erreurs * (ctx.penaliteCss || 0.25)) / partPts) : 0;
+    }
     // A7 / A11 : variante souple acceptée (message reformulé, mise en page par margin…)
     if (!res.ok && r.souple && ctx.souple) {
       const s = evaluerRegle(r.souple, ctx);
@@ -448,4 +541,4 @@ function detecterErreurs(ctx, opts = {}) {
   return erreurs;
 }
 
-module.exports = { evaluerCritere, evaluerRegle, detecterErreurs, fichiersAttendus, racineCommune, parserCss, corpsFonction, arrondir, arrondirSuperieur, fichiersCorrespondants, distance, proche };
+module.exports = { declarationsFournies, cleCss, evaluerCritere, evaluerRegle, detecterErreurs, fichiersAttendus, racineCommune, parserCss, corpsFonction, arrondir, arrondirSuperieur, fichiersCorrespondants, distance, proche };

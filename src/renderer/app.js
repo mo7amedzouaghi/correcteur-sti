@@ -293,12 +293,12 @@ function afficherTolerance() {
     if (!el.name) continue;
     const d = el.name.startsWith('d_');
     const v = d ? t.difficulte[el.name.slice(2)] : t[el.name];
-    if (el.type === 'checkbox') el.checked = !!v; else el.value = v;
+    if (el.type === 'checkbox') el.checked = !!v; else el.value = v ?? '';
   }
 }
 $('#formTol').addEventListener('input', e => {
   const el = e.target, t = projet.tolerance;
-  const v = el.type === 'checkbox' ? el.checked : parseFloat(el.value);
+  const v = el.type === 'checkbox' ? el.checked : el.tagName === 'TEXTAREA' ? el.value : parseFloat(el.value);
   if (el.name.startsWith('d_')) t.difficulte[el.name.slice(2)] = v; else t[el.name] = v;
   sauver();
 });
